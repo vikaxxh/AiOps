@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Driven Self-Healing AIOps Platform</title>
+    <!-- Modern HUD Tech Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN for live graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hud-background-glow"></div>
+    <div class="hud-grid-overlay"></div>
+
+    <div class="app-container">
+        <!-- HEADER SECTION -->
+        <header class="main-header">
+            <div class="header-logo-group">
+                <div class="header-accent-bar"></div>
+                <div class="logo-text">
+                    <h1>AIOPS SELF-HEALING ENGINE</h1>
+                    <p class="subtitle">GRAPH TRANSFORMER-BASED PREDICTIVE INFRASTRUCTURE ORCHESTRATOR</p>
+                </div>
+            </div>
+            <div class="header-status-group">
+                <div class="status-indicator-card">
+                    <span class="label">System State</span>
+                    <div class="badge-status" id="cluster-status-badge">
+                        <span class="pulse-dot"></span>
+                        <span class="badge-text" id="cluster-status-text">SYSTEM HEALTHY</span>
+                    </div>
+                </div>
+                <div class="status-indicator-card">
+                    <span class="label">Active Injections</span>
+                    <div class="badge-active-fault" id="active-fault-badge">NONE ACTIVE</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD GRID -->
+        <main class="dashboard-grid">
+            
+            <!-- COLUMN 1: CONTROLS & TELEMETRY -->
+            <div class="grid-column col-1">
+                <!-- CARD: SYSTEM ANOMALY INJECTION -->
+                <section class="hud-card card-fault-injector">
+                    <div class="card-header">
+                        <span class="header-icon red-icon"></span>
+                        <h2>Fault Injection Command Center</h2>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-desc">Inject simulated cloud infrastructure crashes into the cluster topology to trigger the predictive Graph Transformer and autonomous self-healing loops.</p>
+                        <div class="fault-buttons-grid">
+                            <button class="btn btn-fault" data-fault="cpu_overload_auth" id="btn-cpu">
+                                <span class="btn-glow"></span>
+                                <span class="btn-text">CPU Overload (Auth)</span>
+                            </button>
+                            <button class="btn btn-fault" data-fault="memory_leak_payment" id="btn-mem">
+                                <span class="btn-glow"></span>
+                                <span class="btn-text">Memory Leak (Payment)</span>
+                            </button>
+                            <button class="btn btn-fault" data-fault="db_latency_spike" id="btn-io">
+                                <span class="btn-glow"></span>
+                                <span class="btn-text">Disk Latency (Database)</span>
+                            </button>
+                            <button class="btn btn-fault" data-fault="pod_crash_notif" id="btn-crash">
+                                <span class="btn-glow"></span>
+                                <span class="btn-text">Pod Crashes (Notification)</span>
+                            </button>
+                        </div>
+                        <div class="control-footer">
+                            <button class="btn btn-reset" id="btn-reset">
+                                <span class="btn-glow"></span>
+                                <span class="btn-text">Reconcile &amp; Reset Baselines</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CARD: LIVE TELEMETRY LOGS -->
+                <section class="hud-card card-elk-logs">
+                    <div class="card-header">
+                        <span class="header-icon cyan-icon"></span>
+                        <h2>Structured Log Stream (ELK Stack)</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="logs-console-wrapper">
+                            <div class="logs-terminal" id="system-log-terminal">
+                                <div class="log-line info">[11:28:32] -- Telemetry log listener established...</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- COLUMN 2: TOPOLOGY VISUALIZER -->
+            <div class="grid-column col-2">
+                <!-- CARD: INTERACTIVE SYSTEM TOPOLOGY -->
+                <section class="hud-card card-topology">
+                    <div class="card-header">
+                        <span class="header-icon purple-icon"></span>
+                        <h2>Graph-Edge Microservices Network Topology</h2>
+                    </div>
+                    <div class="card-content canvas-container">
+                        <!-- Custom Interactive Topology Map using SVG -->
+                        <div class="topology-svg-wrapper">
+                            <svg id="topology-svg" viewBox="0 0 800 500" width="100%" height="100%">
+                                <defs>
+                                    <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.3"/>
+                                        <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.3"/>
+                                    </linearGradient>
+                                    <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="8" result="blur" />
+                                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                    </filter>
+                                    <filter id="glow-red" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="10" result="blur" />
+                                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                    </filter>
+                                </defs>
+
+                                <!-- Network Edges (Connections) -->
+                                <path id="edge-ingress-auth" d="M 50 250 L 180 150" stroke="url(#edgeGrad)" stroke-width="2" fill="none" />
+                                <path id="edge-ingress-pay" d="M 50 250 L 180 350" stroke="url(#edgeGrad)" stroke-width="2" fill="none" />
+                                <path id="edge-auth-user" d="M 320 150 L 450 150" stroke="url(#edgeGrad)" stroke-width="2" fill="none" />
+                                <path id="edge-user-db" d="M 590 150 L 700 250" stroke="url(#edgeGrad)" stroke-width="2" fill="none" />
+                                <path id="edge-pay-db" d="M 320 350 L 700 250" stroke="url(#edgeGrad)" stroke-width="2" fill="none" />
+                                <path id="edge-pay-notif" d="M 320 350 L 450 350" stroke="url(#edgeGrad)" stroke-width="2" fill="none" />
+
+                                <!-- Moving Particles on Edges (Telemetry Flow) -->
+                                <circle id="particle-ingress-auth" r="4" fill="#06B6D4" filter="url(#glow-cyan)"></circle>
+                                <circle id="particle-ingress-pay" r="4" fill="#06B6D4" filter="url(#glow-cyan)"></circle>
+                                <circle id="particle-auth-user" r="4" fill="#8B5CF6" filter="url(#glow-cyan)"></circle>
+                                <circle id="particle-user-db" r="4" fill="#10B981" filter="url(#glow-cyan)"></circle>
+                                <circle id="particle-pay-db" r="4" fill="#10B981" filter="url(#glow-cyan)"></circle>
+                                <circle id="particle-pay-notif" r="4" fill="#F59E0B" filter="url(#glow-cyan)"></circle>
+
+                                <!-- Network Nodes (Service Blocks) -->
+                                <!-- INGRESS GATEWAY (Source Node) -->
+                                <g transform="translate(10, 215)" class="node-group static-node">
+                                    <rect width="80" height="70" rx="8" fill="#111827" stroke="#4B5563" stroke-width="1.5" />
+                                    <text x="40" y="32" class="node-title" text-anchor="middle">INGRESS</text>
+                                    <text x="40" y="50" class="node-desc" text-anchor="middle">GATEWAY</text>
+                                </g>
+
+                                <!-- AUTH SERVICE -->
+                                <g transform="translate(180, 105)" class="node-group" id="node-auth-service" data-service="auth-service">
+                                    <rect width="140" height="90" rx="8" class="node-bg" />
+                                    <text x="70" y="32" class="node-title" text-anchor="middle">auth-service</text>
+                                    <text x="70" y="52" class="node-metrics-lbl" text-anchor="middle">CPU: <tspan class="val" id="topo-auth-cpu">--</tspan>%</text>
+                                    <text x="70" y="70" class="node-risk-lbl" text-anchor="middle">Risk: <tspan class="val" id="topo-auth-risk">--</tspan>%</text>
+                                    <circle cx="130" cy="15" r="5" class="status-indicator" id="ind-auth-service" />
+                                </g>
+
+                                <!-- PAYMENT SERVICE -->
+                                <g transform="translate(180, 305)" class="node-group" id="node-payment-service" data-service="payment-service">
+                                    <rect width="140" height="90" rx="8" class="node-bg" />
+                                    <text x="70" y="32" class="node-title" text-anchor="middle">payment-service</text>
+                                    <text x="70" y="52" class="node-metrics-lbl" text-anchor="middle">Mem: <tspan class="val" id="topo-pay-mem">--</tspan>%</text>
+                                    <text x="70" y="70" class="node-risk-lbl" text-anchor="middle">Risk: <tspan class="val" id="topo-pay-risk">--</tspan>%</text>
+                                    <circle cx="130" cy="15" r="5" class="status-indicator" id="ind-payment-service" />
+                                </g>
+
+                                <!-- USER SERVICE -->
+                                <g transform="translate(450, 105)" class="node-group" id="node-user-service" data-service="user-service">
+                                    <rect width="140" height="90" rx="8" class="node-bg" />
+                                    <text x="70" y="32" class="node-title" text-anchor="middle">user-service</text>
+                                    <text x="70" y="52" class="node-metrics-lbl" text-anchor="middle">CPU: <tspan class="val" id="topo-user-cpu">--</tspan>%</text>
+                                    <text x="70" y="70" class="node-risk-lbl" text-anchor="middle">Risk: <tspan class="val" id="topo-user-risk">--</tspan>%</text>
+                                    <circle cx="130" cy="15" r="5" class="status-indicator" id="ind-user-service" />
+                                </g>
+
+                                <!-- NOTIFICATION SERVICE -->
+                                <g transform="translate(450, 305)" class="node-group" id="node-notification-service" data-service="notification-service">
+                                    <rect width="140" height="90" rx="8" class="node-bg" />
+                                    <text x="70" y="32" class="node-title" text-anchor="middle">notification-svc</text>
+                                    <text x="70" y="52" class="node-metrics-lbl" text-anchor="middle">Replicas: <tspan class="val" id="topo-notif-rep">--</tspan></text>
+                                    <text x="70" y="70" class="node-risk-lbl" text-anchor="middle">Risk: <tspan class="val" id="topo-notif-risk">--</tspan>%</text>
+                                    <circle cx="130" cy="15" r="5" class="status-indicator" id="ind-notification-service" />
+                                </g>
+
+                                <!-- DATABASE CLUSTER -->
+                                <g transform="translate(700, 205)" class="node-group" id="node-database" data-service="database">
+                                    <rect width="90" height="90" rx="8" class="node-bg" />
+                                    <text x="45" y="32" class="node-title" text-anchor="middle">database</text>
+                                    <text x="45" y="52" class="node-metrics-lbl" text-anchor="middle">Lat: <tspan class="val" id="topo-db-lat">--</tspan>ms</text>
+                                    <text x="45" y="70" class="node-risk-lbl" text-anchor="middle">Risk: <tspan class="val" id="topo-db-risk">--</tspan>%</text>
+                                    <circle cx="80" cy="15" r="5" class="status-indicator" id="ind-database" />
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CARD: REAL-TIME TELEMETRY CHARTS -->
+                <section class="hud-card card-metrics">
+                    <div class="card-header">
+                        <span class="header-icon green-icon"></span>
+                        <h2>Real-Time Metrics Performance Curves</h2>
+                    </div>
+                    <div class="card-content charts-content">
+                        <div class="chart-wrapper">
+                            <canvas id="metricsChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- COLUMN 3: AI DIAGNOSTICS & CLOSED-LOOP HEALING -->
+            <div class="grid-column col-3">
+                <!-- CARD: RISK MATRIX GAUGE -->
+                <section class="hud-card card-risk-matrix">
+                    <div class="card-header">
+                        <span class="header-icon red-icon"></span>
+                        <h2>Predictive Threat Risk Matrix</h2>
+                    </div>
+                    <div class="card-content flex-row">
+                        <!-- Circular dynamic gauge -->
+                        <div class="gauge-wrapper">
+                            <svg viewBox="0 0 100 100" class="gauge-svg">
+                                <circle cx="50" cy="50" r="42" stroke="#1F2937" stroke-width="8" fill="none"></circle>
+                                <circle cx="50" cy="50" r="42" id="gauge-circle" stroke="#EF4444" stroke-width="8" stroke-dasharray="264" stroke-dashoffset="264" fill="none" transform="rotate(-90 50 50)"></circle>
+                                <text x="50" y="57" id="gauge-text" text-anchor="middle" class="gauge-value">0%</text>
+                            </svg>
+                            <span class="gauge-label">Cluster Failure Risk</span>
+                        </div>
+                        <div class="prescriptive-actions-details">
+                            <div class="prescriptive-heading">SUGGESTED PRESCRIPTIVE ACTION</div>
+                            <div class="prescriptive-action-badge" id="remediation-badge">STANDBY MONITORING</div>
+                            
+                            <div class="automation-details">
+                                <span class="label">Automation Engine:</span>
+                                <span class="val" id="target-automation-engine">Kubernetes HPA / CLI</span>
+                            </div>
+                            <div class="automation-details">
+                                <span class="label">Target Service Ref:</span>
+                                <span class="val" id="target-service-ref">All Services stable</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CARD: EXPLAINABLE ROOT CAUSE ANALYSIS (XAI) -->
+                <section class="hud-card card-xai">
+                    <div class="card-header">
+                        <span class="header-icon cyan-icon"></span>
+                        <h2>Explainable RCA (SHAP &amp; Attention Weights)</h2>
+                    </div>
+                    <div class="card-content">
+                        <!-- Diagnostic Explanation -->
+                        <div class="xai-diagnostic-wrapper">
+                            <div class="diagnostic-title">AI Engine RCA Diagnosis</div>
+                            <div class="diagnostic-box" id="xai-explanation-text">
+                                Normal profile telemetry baselines detected. Graph Transformer structural layers operating normally.
+                            </div>
+                        </div>
+
+                        <!-- SHAP Metrics Importance -->
+                        <div class="xai-shap-wrapper">
+                            <div class="diagnostic-title">Feature SHAP Contributions</div>
+                            <div class="shap-bars-container" id="xai-shap-bars">
+                                <!-- Dynamic SHAP bars will be placed here -->
+                                <div class="shap-bar-row">
+                                    <span class="lbl">Standard Baselines</span>
+                                    <div class="bar-outer">
+                                        <div class="bar-inner" style="width: 100%; background: #06B6D4;"></div>
+                                    </div>
+                                    <span class="val">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CARD: CLOSED-LOOP POLICIES COMMAND TERMINAL -->
+                <section class="hud-card card-orchestrator">
+                    <div class="card-header">
+                        <span class="header-icon yellow-icon"></span>
+                        <h2>Closed-Loop Policies Command Terminal</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="terminal-wrapper">
+                            <div class="terminal-header">
+                                <div class="term-dot dot-red"></div>
+                                <div class="term-dot dot-yellow"></div>
+                                <div class="term-dot dot-green"></div>
+                                <span class="term-title">k8s-remediation-orchestrator.sh</span>
+                            </div>
+                            <div class="terminal-body" id="orchestrator-terminal">
+                                <div class="term-line info">[11:28:32] -- Closed-Loop Orchestrator connected. Standing by...</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+
+        <!-- TECH STACK FOOTER CARD -->
+        <footer class="tech-stack-footer">
+            <div class="footer-title">COMPREHENSIVE CORE AIOPS TECH STACK MATRIX</div>
+            <div class="tech-stack-grid">
+                <div class="tech-card">
+                    <div class="tech-glow purple-glow"></div>
+                    <span class="tech-category">AI CORE ENGINE</span>
+                    <h3>Python / PyTorch</h3>
+                    <p>Graph Transformer layer sequence vectors, PyTorch network inference, and SHAP interpretability engines.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-glow blue-glow"></div>
+                    <span class="tech-category">INFRASTRUCTURE</span>
+                    <h3>Docker / Kubernetes</h3>
+                    <p>Microservice topologies, self-healing replica scaling, live rolling restarts, and deployment rollback controls.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-glow green-glow"></div>
+                    <span class="tech-category">MONITORING</span>
+                    <h3>Prometheus &amp; Grafana</h3>
+                    <p>Continuous time-series metrics stream (CPU, memory allocation, storage disk IO delays, connection pool levels).</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-glow yellow-glow"></div>
+                    <span class="tech-category">LOGGING LAYER</span>
+                    <h3>ELK Log Stack</h3>
+                    <p>Dynamic crash loop warnings, error log string parsers, OOMKilled events tracking, and structural exception dumps.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-glow cyan-glow"></div>
+                    <span class="tech-category">CI/CD AUTOMATION</span>
+                    <h3>Jenkins &amp; MLflow</h3>
+                    <p>Model registry tracking, automatic build deployment pipelines, and orchestration triggers for self-healing loops.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

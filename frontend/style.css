@@ -1,0 +1,971 @@
+/* AI-Driven Self-Healing AIOps Platform CSS */
+
+:root {
+    --bg-dark: #070A10;
+    --bg-card: rgba(17, 24, 39, 0.8);
+    --bg-terminal: #090D16;
+    --border-card: rgba(55, 65, 81, 0.6);
+    --border-glow: rgba(6, 182, 212, 0.15);
+    
+    --neon-cyan: #06B6D4;
+    --neon-purple: #8B5CF6;
+    --neon-red: #EF4444;
+    --neon-amber: #F59E0B;
+    --neon-green: #10B981;
+    --text-white: #FFFFFF;
+    --text-gray: #9CA3AF;
+    --text-muted: #4B5563;
+    
+    --font-main: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
+    --font-code: 'Fira Code', 'Consolas', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Futuristic HUD BG Glow */
+.hud-background-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Grid overlay for tech look */
+.hud-grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.8;
+}
+
+/* Central Layout Wrapper */
+.app-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ==========================================================================
+   HEADER STYLE
+   ========================================================================== */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.header-logo-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-accent-bar {
+    width: 6px;
+    height: 48px;
+    background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple));
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+.logo-text h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    background: linear-gradient(90deg, #FFFFFF, var(--text-gray));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-text .subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.header-status-group {
+    display: flex;
+    gap: 20px;
+}
+
+.status-indicator-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+}
+
+.status-indicator-card .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-gray);
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.badge-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.badge-status.degraded {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid var(--neon-amber);
+    color: var(--neon-amber);
+}
+
+.badge-status.critical {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--neon-red);
+    color: var(--neon-red);
+    animation: critical-pulse-border 1.5s infinite alternate;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+    display: inline-block;
+    animation: dot-pulse 1.2s infinite;
+}
+
+.badge-active-fault {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(55, 65, 81, 0.3);
+    border: 1px solid var(--text-gray);
+    color: var(--text-white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.badge-active-fault.active {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--neon-red);
+    color: var(--neon-red);
+    animation: active-fault-pulse 1.5s infinite;
+}
+
+/* ==========================================================================
+   DASHBOARD GRID CONTAINER
+   ========================================================================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+@media (max-width: 1400px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.grid-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ==========================================================================
+   HUD CARD STYLES
+   ========================================================================== */
+.hud-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hud-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header-icon {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.red-icon { background-color: var(--neon-red); box-shadow: 0 0 6px var(--neon-red); }
+.cyan-icon { background-color: var(--neon-cyan); box-shadow: 0 0 6px var(--neon-cyan); }
+.purple-icon { background-color: var(--neon-purple); box-shadow: 0 0 6px var(--neon-purple); }
+.green-icon { background-color: var(--neon-green); box-shadow: 0 0 6px var(--neon-green); }
+.yellow-icon { background-color: var(--neon-amber); box-shadow: 0 0 6px var(--neon-amber); }
+
+.card-header h2 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-white);
+}
+
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-desc {
+    font-size: 12.5px;
+    color: var(--text-gray);
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   FAULT INJECTOR CARD
+   ========================================================================== */
+.fault-buttons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn {
+    position: relative;
+    background: rgba(31, 41, 55, 0.5);
+    border: 1px solid rgba(75, 85, 99, 0.6);
+    color: var(--text-white);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.05),
+        transparent
+    );
+    transition: all 0.5s ease;
+}
+
+.btn:hover {
+    background: rgba(55, 65, 81, 0.7);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.05);
+}
+
+.btn:hover .btn-glow {
+    left: 100%;
+}
+
+.btn-fault.active {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: var(--neon-red);
+    color: var(--neon-red);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.25);
+    font-weight: 700;
+}
+
+.control-footer {
+    margin-top: 16px;
+}
+
+.btn-reset {
+    width: 100%;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: var(--neon-green);
+    font-weight: 700;
+}
+
+.btn-reset:hover {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--neon-green);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+}
+
+/* ==========================================================================
+   LOG STREAM / TERMINALS
+   ========================================================================== */
+.logs-console-wrapper {
+    background: var(--bg-terminal);
+    border: 1px solid rgba(55, 65, 81, 0.4);
+    border-radius: 8px;
+    padding: 12px;
+    height: 250px;
+    overflow: hidden;
+}
+
+.logs-terminal {
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--font-code);
+    font-size: 11px;
+    line-height: 1.4;
+    padding-right: 4px;
+}
+
+/* Custom scrollbars */
+.logs-terminal::-webkit-scrollbar,
+.terminal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.logs-terminal::-webkit-scrollbar-track,
+.terminal-body::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.logs-terminal::-webkit-scrollbar-thumb,
+.terminal-body::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 4px;
+}
+
+.log-line {
+    word-break: break-all;
+}
+
+.log-line.info { color: #E5E7EB; }
+.log-line.warn { color: var(--neon-amber); font-weight: 500; }
+.log-line.error { color: var(--neon-red); font-weight: 500; }
+.log-line.success { color: var(--neon-green); font-weight: 500; }
+.log-line.action { color: var(--neon-purple); font-weight: 600; }
+
+/*Remediation Terminal*/
+.terminal-wrapper {
+    background: var(--bg-terminal);
+    border: 1px solid rgba(55, 65, 81, 0.4);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 232px;
+}
+
+.terminal-header {
+    background: rgba(17, 24, 39, 0.8);
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.term-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.dot-red { background-color: var(--neon-red); }
+.dot-yellow { background-color: var(--neon-amber); }
+.dot-green { background-color: var(--neon-green); }
+
+.term-title {
+    font-family: var(--font-code);
+    font-size: 10px;
+    color: var(--text-gray);
+    margin-left: 8px;
+    letter-spacing: 0.5px;
+}
+
+.terminal-body {
+    padding: 12px;
+    overflow-y: auto;
+    flex-grow: 1;
+    font-family: var(--font-code);
+    font-size: 11px;
+    line-height: 1.5;
+    color: #A7F3D0; /* Light emerald for retro coding console feel */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.term-line {
+    word-break: break-all;
+}
+
+/* ==========================================================================
+   TOPOLOGY VISUALIZER CARD
+   ========================================================================== */
+.card-topology {
+    flex-grow: 1;
+}
+
+.canvas-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(9, 13, 22, 0.6);
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 320px;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.topology-svg-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* SVG Node styles */
+.node-group {
+    cursor: pointer;
+}
+
+.node-bg {
+    fill: #151D2A;
+    stroke: #374151;
+    stroke-width: 1.5;
+    transition: all 0.3s ease;
+}
+
+.node-group:hover .node-bg {
+    stroke: var(--neon-purple);
+    fill: #1E293B;
+}
+
+.node-title {
+    font-family: var(--font-main);
+    font-size: 12px;
+    font-weight: 700;
+    fill: #FFFFFF;
+    letter-spacing: 0.5px;
+}
+
+.node-metrics-lbl {
+    font-family: var(--font-main);
+    font-size: 10.5px;
+    fill: var(--text-gray);
+}
+
+.node-metrics-lbl .val {
+    fill: var(--text-white);
+    font-weight: 600;
+}
+
+.node-risk-lbl {
+    font-family: var(--font-main);
+    font-size: 10px;
+    fill: var(--text-gray);
+    font-weight: 500;
+}
+
+.node-risk-lbl .val {
+    fill: var(--neon-green);
+    font-weight: 700;
+}
+
+/* SVG Node states */
+.node-group.degraded .node-bg {
+    stroke: var(--neon-amber);
+    fill: rgba(245, 158, 11, 0.05);
+    filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.1));
+}
+.node-group.degraded .val {
+    fill: var(--neon-amber);
+}
+
+.node-group.critical .node-bg {
+    stroke: var(--neon-red);
+    fill: rgba(239, 68, 68, 0.05);
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.15));
+    animation: critical-node-pulse 1.5s infinite alternate;
+}
+.node-group.critical .val {
+    fill: var(--neon-red);
+    font-weight: 800;
+}
+
+.node-group.recovering .node-bg {
+    stroke: var(--neon-cyan);
+    fill: rgba(6, 182, 212, 0.03);
+    animation: recovering-node-pulse 1s infinite alternate;
+}
+.node-group.recovering .val {
+    fill: var(--neon-cyan);
+}
+
+/* Status Indicator Dots inside nodes */
+.status-indicator {
+    fill: var(--neon-green);
+    transition: fill 0.3s ease;
+}
+
+.node-group.degraded .status-indicator {
+    fill: var(--neon-amber);
+    animation: indicator-pulse-yellow 1.2s infinite;
+}
+
+.node-group.critical .status-indicator {
+    fill: var(--neon-red);
+    animation: indicator-pulse-red 0.8s infinite;
+}
+
+.node-group.recovering .status-indicator {
+    fill: var(--neon-cyan);
+    animation: indicator-pulse-cyan 1.0s infinite;
+}
+
+/* Static ingress node styling */
+.static-node rect {
+    fill: #0F172A;
+    stroke: #334155;
+}
+.static-node .node-title {
+    fill: var(--neon-cyan);
+}
+.static-node .node-desc {
+    font-family: var(--font-main);
+    font-size: 9px;
+    fill: var(--text-gray);
+    letter-spacing: 1px;
+}
+
+/* SVG Particle Flow Animations along edges */
+#particle-ingress-auth { offset-path: path("M 50 250 L 180 150"); animation: path-flow 2.5s infinite linear; }
+#particle-ingress-pay { offset-path: path("M 50 250 L 180 350"); animation: path-flow 2.5s infinite linear; }
+#particle-auth-user { offset-path: path("M 320 150 L 450 150"); animation: path-flow 2.2s infinite linear; }
+#particle-user-db { offset-path: path("M 590 150 L 700 250"); animation: path-flow 1.8s infinite linear; }
+#particle-pay-db { offset-path: path("M 320 350 L 700 250"); animation: path-flow 1.8s infinite linear; }
+#particle-pay-notif { offset-path: path("M 320 350 L 450 350"); animation: path-flow 2.0s infinite linear; }
+
+@keyframes path-flow {
+    0% { offset-distance: 0%; opacity: 0.1; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0.1; }
+}
+
+/* ==========================================================================
+   METRICS LIVE CHART CARD
+   ========================================================================== */
+.card-metrics {
+    height: 250px;
+}
+
+.charts-content {
+    padding: 10px 16px;
+    overflow: hidden;
+}
+
+.chart-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* ==========================================================================
+   RISK MATRIX CARD
+   ========================================================================== */
+.flex-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+}
+
+.gauge-wrapper {
+    width: 95px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.gauge-svg {
+    width: 100%;
+    height: auto;
+}
+
+.gauge-value {
+    font-family: var(--font-main);
+    font-size: 20px;
+    font-weight: 700;
+    fill: #FFFFFF;
+}
+
+.gauge-label {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    color: var(--text-gray);
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    text-align: center;
+}
+
+#gauge-circle {
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.5s ease;
+}
+
+.prescriptive-actions-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.prescriptive-heading {
+    font-size: 10px;
+    color: var(--text-gray);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.prescriptive-action-badge {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: rgba(31, 41, 55, 0.6);
+    border: 1px solid rgba(75, 85, 99, 0.4);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-align: center;
+    margin-bottom: 6px;
+    transition: all 0.3s ease;
+}
+
+.prescriptive-action-badge.scale {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: var(--neon-amber);
+    color: var(--neon-amber);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.1);
+}
+
+.prescriptive-action-badge.restart {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: var(--neon-purple);
+    color: var(--neon-purple);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.1);
+}
+
+.prescriptive-action-badge.rollback {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: var(--neon-red);
+    color: var(--neon-red);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.1);
+}
+
+.automation-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+}
+
+.automation-details .label {
+    color: var(--text-gray);
+}
+
+.automation-details .val {
+    color: var(--neon-cyan);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   EXPLAINABLE RCA CARD (XAI)
+   ========================================================================== */
+.card-xai {
+    flex-grow: 1;
+}
+
+.xai-diagnostic-wrapper {
+    margin-bottom: 16px;
+}
+
+.diagnostic-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-gray);
+    margin-bottom: 8px;
+}
+
+.diagnostic-box {
+    background: rgba(9, 13, 22, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #D1D5DB;
+    min-height: 52px;
+}
+
+.shap-bars-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.shap-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.shap-bar-row .lbl {
+    width: 140px;
+    font-size: 11px;
+    color: var(--text-gray);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.shap-bar-row .bar-outer {
+    flex-grow: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.shap-bar-row .bar-inner {
+    height: 100%;
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shap-bar-row .val {
+    width: 36px;
+    font-family: var(--font-code);
+    font-size: 10.5px;
+    color: var(--text-white);
+    text-align: right;
+}
+
+/* ==========================================================================
+   TECH MATRIX FOOTER
+   ========================================================================== */
+.tech-stack-footer {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 12px;
+    padding: 24px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 8px;
+}
+
+.tech-stack-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 1200px) {
+    .tech-stack-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 768px) {
+    .tech-stack-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tech-card {
+    position: relative;
+    background: rgba(9, 13, 22, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.tech-glow {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    top: -30px;
+    right: -30px;
+    filter: blur(25px);
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.purple-glow { background-color: var(--neon-purple); }
+.blue-glow { background-color: var(--neon-cyan); }
+.green-glow { background-color: var(--neon-green); }
+.yellow-glow { background-color: var(--neon-amber); }
+.cyan-glow { background-color: var(--neon-cyan); }
+
+.tech-category {
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.tech-card:nth-child(1) .tech-category { color: var(--neon-purple); }
+.tech-card:nth-child(2) .tech-category { color: var(--neon-cyan); }
+.tech-card:nth-child(3) .tech-category { color: var(--neon-green); }
+.tech-card:nth-child(4) .tech-category { color: var(--neon-amber); }
+.tech-card:nth-child(5) .tech-category { color: var(--neon-cyan); }
+
+.tech-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #FFFFFF;
+}
+
+.tech-card p {
+    font-size: 11px;
+    color: var(--text-gray);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   CSS KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes dot-pulse {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+@keyframes critical-pulse-border {
+    0% { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 4px rgba(239, 68, 68, 0.2); }
+    100% { border-color: var(--neon-red); box-shadow: 0 0 12px rgba(239, 68, 68, 0.4); }
+}
+
+@keyframes active-fault-pulse {
+    0% { box-shadow: 0 0 2px rgba(239, 68, 68, 0.1); }
+    100% { box-shadow: 0 0 12px rgba(239, 68, 68, 0.4); }
+}
+
+@keyframes critical-node-pulse {
+    0% { border-color: rgba(239, 68, 68, 0.5); box-shadow: 0 0 4px rgba(239, 68, 68, 0.1); }
+    100% { border-color: var(--neon-red); box-shadow: 0 0 14px rgba(239, 68, 68, 0.35); }
+}
+
+@keyframes recovering-node-pulse {
+    0% { border-color: rgba(6, 182, 212, 0.3); }
+    100% { border-color: var(--neon-cyan); box-shadow: 0 0 12px rgba(6, 182, 212, 0.25); }
+}
+
+@keyframes indicator-pulse-red {
+    0% { filter: drop-shadow(0 0 1px var(--neon-red)); opacity: 0.6; }
+    50% { filter: drop-shadow(0 0 6px var(--neon-red)); opacity: 1; }
+    100% { filter: drop-shadow(0 0 1px var(--neon-red)); opacity: 0.6; }
+}
+
+@keyframes indicator-pulse-yellow {
+    0% { filter: drop-shadow(0 0 1px var(--neon-amber)); opacity: 0.6; }
+    50% { filter: drop-shadow(0 0 5px var(--neon-amber)); opacity: 1; }
+    100% { filter: drop-shadow(0 0 1px var(--neon-amber)); opacity: 0.6; }
+}
+
+@keyframes indicator-pulse-cyan {
+    0% { filter: drop-shadow(0 0 1px var(--neon-cyan)); opacity: 0.6; }
+    50% { filter: drop-shadow(0 0 5px var(--neon-cyan)); opacity: 1; }
+    100% { filter: drop-shadow(0 0 1px var(--neon-cyan)); opacity: 0.6; }
+}
